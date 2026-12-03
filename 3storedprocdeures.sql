@@ -57,3 +57,27 @@ begin
 end mathely 
 delimiter ; 
 call hello()
+
+
+
+-------basic basic aa ji
+create table roshan (age int ); 
+insert into roshan values (10000);
+select * from roshan;
+--
+delimiter mathely 
+create procedure hello()
+begin
+  declare a int; 
+  select age into a from roshan;
+  set a=a+100;
+  select a  as  "meri age hai"; 
+end mathely 
+delimiter ; 
+call hello()
+ 
+
+
+--session 
+set @x=10;
+select @x;
