@@ -40,6 +40,7 @@ select name, 'Column' as club from coding_club;
 select name from coding_club 
 union 
 select name from music_club 
+
 order by name ;
 
 --2) Using Coding_Club and Music_Club, display the following columns:
@@ -52,3 +53,20 @@ select student_id,name , 'Coding' as club from Coding_club
 union all 
 select student_id,name,'Music' as club from music_club 
 order by student_id,club;
+
+-- 3)Write an SQL query to display the student_id and name of 
+--students who are members of both Coding_Club and Music_Club. 
+--Sort the result by student_id.
+
+select student_id,name from coding_club 
+intersect 
+select student_id,name from music_club
+order by student_id;
+
+--Write an SQL query to display the student_id 
+--and name of students who are members of Coding_Club but not Music_Club.
+--Sort the result by student_id.
+
+select student_id , name from coding_club except 
+select student_id,name from music_club 
+order by student_id;
