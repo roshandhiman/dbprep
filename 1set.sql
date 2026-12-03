@@ -1,0 +1,15 @@
+--union (all in table a and b wihout duplicate )
+select name from xyz 
+UNION 
+select name from abc 
+
+--union all ( all in table a and b)
+select name from xyz 
+UNION ALL 
+select name from abc 
+
+--intersect (coomon records ke liye common in a and b ) 
+select name from xyz 
+INTERSECT 
+select name from abc 
+
