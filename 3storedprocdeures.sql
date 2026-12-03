@@ -81,3 +81,43 @@ call hello()
 --session 
 set @x=10;
 select @x;
+
+
+
+---- 1)Bright Store wants a friendly message when its billing screen starts. Create a stored procedure welcome_store (no parameters) that displays the message 'Welcome to Bright Store' as a column named message. Use a BEGIN...END block.
+
+delimiter @@ 
+begin
+create procedure welcome_store()
+select "welcome to bright store" as messgae ;
+end @@ 
+delimiter ;
+
+
+
+--- 2) The store manager wants a quick summary of the shop. Using the table Product (columns product_id, product_name, category, price, stock), create a stored procedure store_summary that declares two INT variables total and s_stock, stores in them the number of rows in Product and the total of the stock column of Product (use SELECT ... INTO), and displays them as total_products and total_stock. 
+delimiter mathely 
+create procedure store_summary()
+begin
+declare v_total int;
+declare v_stocks int;
+select count(*) into v_total from product ;
+select sum(stock) into v_stocks from product;
+select v_total as tota_products , v stocks as total_stock;
+end mathely 
+delimiter ;
+
+
+-- 3) The billing clerk wants the details of the product with product_id 4 from the table Product. Create a stored procedure price_info that declares a VARCHAR(50) variable v_name and a DECIMAL(10,2) variable v_price, reads the product_name and price of that product into them, and displays them as product_name and price.
+delimiter roshan 
+create procedure price_info()
+begin 
+declare v_name varchar(50) ;
+declare v_price decimal(8,2);
+select product_name into v_name , price into v_price
+from product where prodcut_id = 4 ;
+select v_name as product_name , v_price as price;
+end roshan
+delimiter ;
+
+
