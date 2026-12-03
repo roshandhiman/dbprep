@@ -13,3 +13,8 @@ select name from xyz
 INTERSECT 
 select name from abc 
 
+--except (only table a records jo b miein na ho )
+select name from xyz 
+except 
+select name from abc
+
