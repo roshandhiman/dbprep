@@ -21,7 +21,7 @@ select name from abc
 
 
 --tempoary data and column name 
-select name, 'Column' as club from coding_club; 
+select name as naam , 'Coding' as club from coding_club; 
 
 --name.            club 
 --aman.            Coding 
