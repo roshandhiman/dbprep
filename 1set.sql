@@ -16,5 +16,14 @@ select name from abc
 --except (only table a records jo b miein na ho )
 select name from xyz 
 except 
-select name from abc
+select name from abc 
 
+
+
+--tempoary data and column name 
+select name, 'Column' as club from coding_club; 
+
+--name.            club 
+--aman.            Coding 
+--rahul.           Coding 
+--karan.           Coding
