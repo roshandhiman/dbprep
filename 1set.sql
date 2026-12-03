@@ -27,3 +27,28 @@ select name, 'Column' as club from coding_club;
 --aman.            Coding 
 --rahul.           Coding 
 --karan.           Coding
+
+
+
+
+--QUESTION 
+--1) Using tables Coding_Club and Music_Club, write an
+-- SQL query to display the names of all students who are
+--members of either club. Each name should appear only once, 
+--and the result should be sorted alphabetically by name.
+
+select name from coding_club 
+union 
+select name from music_club 
+order by name ;
+
+--2) Using Coding_Club and Music_Club, display the following columns:
+-- student_id
+-- name
+-- club (Coding or Music)
+--A student belonging to both clubs should appear twice.
+--Sort the result by student_id and then club.
+select student_id,name , 'Coding' as club from Coding_club
+union all 
+select student_id,name,'Music' as club from music_club 
+order by student_id,club;
